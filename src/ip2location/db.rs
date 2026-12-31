@@ -263,7 +263,7 @@ impl LocationDB {
             let index = self
                 .source
                 .read_u32((row_addr + 4 * (REGION_POSITION[self.db_type as usize] - 1)).into())?;
-            result.region = Some(self.source.read_str(index.into())?);
+            result.region = self.source.read_optional_str(index.into())?;
         }
 
         if LATITUDE_POSITION[self.db_type as usize] > 0 {
@@ -280,161 +280,161 @@ impl LocationDB {
             let index = self
                 .source
                 .read_u32((row_addr + 4 * (CITY_POSITION[self.db_type as usize] - 1)).into())?;
-            result.city = Some(self.source.read_str(index.into())?);
+            result.city = self.source.read_optional_str(index.into())?;
         }
 
         if ISP_POSITION[self.db_type as usize] > 0 {
             let index = self
                 .source
                 .read_u32((row_addr + 4 * (ISP_POSITION[self.db_type as usize] - 1)).into())?;
-            result.isp = Some(self.source.read_str(index.into())?);
+            result.isp = self.source.read_optional_str(index.into())?;
         }
 
         if DOMAIN_POSITION[self.db_type as usize] > 0 {
             let index = self
                 .source
                 .read_u32((row_addr + 4 * (DOMAIN_POSITION[self.db_type as usize] - 1)).into())?;
-            result.domain = Some(self.source.read_str(index.into())?);
+            result.domain = self.source.read_optional_str(index.into())?;
         }
 
         if ZIPCODE_POSITION[self.db_type as usize] > 0 {
             let index = self
                 .source
                 .read_u32((row_addr + 4 * (ZIPCODE_POSITION[self.db_type as usize] - 1)).into())?;
-            result.zip_code = Some(self.source.read_str(index.into())?);
+            result.zip_code = self.source.read_optional_str(index.into())?;
         }
 
         if TIMEZONE_POSITION[self.db_type as usize] > 0 {
             let index = self
                 .source
                 .read_u32((row_addr + 4 * (TIMEZONE_POSITION[self.db_type as usize] - 1)).into())?;
-            result.time_zone = Some(self.source.read_str(index.into())?);
+            result.time_zone = self.source.read_optional_str(index.into())?;
         }
 
         if NETSPEED_POSITION[self.db_type as usize] > 0 {
             let index = self
                 .source
                 .read_u32((row_addr + 4 * (NETSPEED_POSITION[self.db_type as usize] - 1)).into())?;
-            result.net_speed = Some(self.source.read_str(index.into())?);
+            result.net_speed = self.source.read_optional_str(index.into())?;
         }
 
         if IDDCODE_POSITION[self.db_type as usize] > 0 {
             let index = self
                 .source
                 .read_u32((row_addr + 4 * (IDDCODE_POSITION[self.db_type as usize] - 1)).into())?;
-            result.idd_code = Some(self.source.read_str(index.into())?);
+            result.idd_code = self.source.read_optional_str(index.into())?;
         }
 
         if AREACODE_POSITION[self.db_type as usize] > 0 {
             let index = self
                 .source
                 .read_u32((row_addr + 4 * (AREACODE_POSITION[self.db_type as usize] - 1)).into())?;
-            result.area_code = Some(self.source.read_str(index.into())?);
+            result.area_code = self.source.read_optional_str(index.into())?;
         }
 
         if WEATHERSTATIONCODE_POSITION[self.db_type as usize] > 0 {
             let index = self.source.read_u32(
                 (row_addr + 4 * (WEATHERSTATIONCODE_POSITION[self.db_type as usize] - 1)).into(),
             )?;
-            result.weather_station_code = Some(self.source.read_str(index.into())?);
+            result.weather_station_code = self.source.read_optional_str(index.into())?;
         }
 
         if WEATHERSTATIONNAME_POSITION[self.db_type as usize] > 0 {
             let index = self.source.read_u32(
                 (row_addr + 4 * (WEATHERSTATIONNAME_POSITION[self.db_type as usize] - 1)).into(),
             )?;
-            result.weather_station_name = Some(self.source.read_str(index.into())?);
+            result.weather_station_name = self.source.read_optional_str(index.into())?;
         }
 
         if MCC_POSITION[self.db_type as usize] > 0 {
             let index = self
                 .source
                 .read_u32((row_addr + 4 * (MCC_POSITION[self.db_type as usize] - 1)).into())?;
-            result.mcc = Some(self.source.read_str(index.into())?);
+            result.mcc = self.source.read_optional_str(index.into())?;
         }
 
         if MNC_POSITION[self.db_type as usize] > 0 {
             let index = self
                 .source
                 .read_u32((row_addr + 4 * (MNC_POSITION[self.db_type as usize] - 1)).into())?;
-            result.mnc = Some(self.source.read_str(index.into())?);
+            result.mnc = self.source.read_optional_str(index.into())?;
         }
 
         if MOBILEBRAND_POSITION[self.db_type as usize] > 0 {
             let index = self.source.read_u32(
                 (row_addr + 4 * (MOBILEBRAND_POSITION[self.db_type as usize] - 1)).into(),
             )?;
-            result.mobile_brand = Some(self.source.read_str(index.into())?);
+            result.mobile_brand = self.source.read_optional_str(index.into())?;
         }
 
         if ELEVATION_POSITION[self.db_type as usize] > 0 {
             let index = self.source.read_u32(
                 (row_addr + 4 * (ELEVATION_POSITION[self.db_type as usize] - 1)).into(),
             )?;
-            result.elevation = Some(self.source.read_str(index.into())?);
+            result.elevation = self.source.read_optional_str(index.into())?;
         }
 
         if USAGETYPE_POSITION[self.db_type as usize] > 0 {
             let index = self.source.read_u32(
                 (row_addr + 4 * (USAGETYPE_POSITION[self.db_type as usize] - 1)).into(),
             )?;
-            result.usage_type = Some(self.source.read_str(index.into())?);
+            result.usage_type = self.source.read_optional_str(index.into())?;
         }
 
         if ADDRESSTYPE_POSITION[self.db_type as usize] > 0 {
             let index = self.source.read_u32(
                 (row_addr + 4 * (ADDRESSTYPE_POSITION[self.db_type as usize] - 1)).into(),
             )?;
-            result.address_type = Some(self.source.read_str(index.into())?);
+            result.address_type = self.source.read_optional_str(index.into())?;
         }
 
         if CATEGORY_POSITION[self.db_type as usize] > 0 {
             let index = self
                 .source
                 .read_u32((row_addr + 4 * (CATEGORY_POSITION[self.db_type as usize] - 1)).into())?;
-            result.category = Some(self.source.read_str(index.into())?);
+            result.category = self.source.read_optional_str(index.into())?;
         }
 
         if DISTRICT_POSITION[self.db_type as usize] > 0 {
             let index = self
                 .source
                 .read_u32((row_addr + 4 * (DISTRICT_POSITION[self.db_type as usize] - 1)).into())?;
-            result.district = Some(self.source.read_str(index.into())?);
+            result.district = self.source.read_optional_str(index.into())?;
         }
 
         if ASN_POSITION[self.db_type as usize] > 0 {
             let index = self
                 .source
                 .read_u32((row_addr + 4 * (ASN_POSITION[self.db_type as usize] - 1)).into())?;
-            result.asn = Some(self.source.read_str(index.into())?);
+            result.asn = self.source.read_optional_str(index.into())?;
         }
 
         if AS_POSITION[self.db_type as usize] > 0 {
             let index = self
                 .source
                 .read_u32((row_addr + 4 * (AS_POSITION[self.db_type as usize] - 1)).into())?;
-            result.as_name = Some(self.source.read_str(index.into())?);
+            result.as_name = self.source.read_optional_str(index.into())?;
         }
 
         if ASDOMAIN_POSITION[self.db_type as usize] > 0 {
             let index = self
                 .source
                 .read_u32((row_addr + 4 * (ASDOMAIN_POSITION[self.db_type as usize] - 1)).into())?;
-            result.as_domain = Some(self.source.read_str(index.into())?);
+            result.as_domain = self.source.read_optional_str(index.into())?;
         }
 
         if ASUSAGETYPE_POSITION[self.db_type as usize] > 0 {
             let index = self
                 .source
                 .read_u32((row_addr + 4 * (ASUSAGETYPE_POSITION[self.db_type as usize] - 1)).into())?;
-            result.as_usage_type = Some(self.source.read_str(index.into())?);
+            result.as_usage_type = self.source.read_optional_str(index.into())?;
         }
 
         if ASCIDR_POSITION[self.db_type as usize] > 0 {
             let index = self
                 .source
                 .read_u32((row_addr + 4 * (ASCIDR_POSITION[self.db_type as usize] - 1)).into())?;
-            result.as_cidr = Some(self.source.read_str(index.into())?);
+            result.as_cidr = self.source.read_optional_str(index.into())?;
         }
         Ok(result)
     }

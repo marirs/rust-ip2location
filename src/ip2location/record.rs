@@ -20,6 +20,7 @@ pub struct Country<'a> {
 ///
 /// Which fields are populated depends on the database type (DB1–DB26).
 /// Unpopulated fields are `None` and omitted during JSON serialisation.
+/// Optional text fields also return `None` for the BIN placeholder `"-"`.
 /// String fields borrow from the memory-mapped file (zero-copy).
 #[skip_serializing_none]
 #[derive(PartialEq, Debug, Clone, Serialize)]
