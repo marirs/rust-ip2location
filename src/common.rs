@@ -120,6 +120,12 @@ impl Source {
         Ok(s)
     }
 
+    /// BIN databases use a single dash for a missing optional text field.
+    pub fn read_optional_str(&self, offset: u64) -> Result<Option<Cow<'_, str>>, Error> {
+        let value = self.read_str(offset)?;
+        Ok((value != "-").then_some(value))
+    }
+
     /// Read a 128-bit IPv6 address stored in reverse byte order at the
     /// given 1-based offset.
     pub fn read_ipv6(&self, offset: u64) -> Result<Ipv6Addr, Error> {

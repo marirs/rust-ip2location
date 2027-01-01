@@ -264,67 +264,67 @@ impl ProxyDB {
             let index = self
                 .source
                 .read_u32(4 * (REGION_POSITION[db_type] - 2) as u64 + offset as u64)?;
-            record.region = Some(self.source.read_str(index as u64)?);
+            record.region = self.source.read_optional_str(index as u64)?;
         }
         if CITY_POSITION[db_type] != 0 && record.city.is_none() {
             let index = self
                 .source
                 .read_u32(4 * (CITY_POSITION[db_type] - 2) as u64 + offset as u64)?;
-            record.city = Some(self.source.read_str(index as u64)?);
+            record.city = self.source.read_optional_str(index as u64)?;
         }
         if ISP_POSITION[db_type] != 0 && record.isp.is_none() {
             let index = self
                 .source
                 .read_u32(4 * (ISP_POSITION[db_type] - 2) as u64 + offset as u64)?;
-            record.isp = Some(self.source.read_str(index as u64)?);
+            record.isp = self.source.read_optional_str(index as u64)?;
         }
         if PROXY_TYPE_POSITION[db_type] != 0 && record.proxy_type.is_none() {
             let index = self
                 .source
                 .read_u32(4 * (PROXY_TYPE_POSITION[db_type] - 2) as u64 + offset as u64)?;
-            record.proxy_type = Some(self.source.read_str(index as u64)?);
+            record.proxy_type = self.source.read_optional_str(index as u64)?;
         }
         if DOMAIN_POSITION[db_type] != 0 && record.domain.is_none() {
             let index = self
                 .source
                 .read_u32(4 * (DOMAIN_POSITION[db_type] - 2) as u64 + offset as u64)?;
-            record.domain = Some(self.source.read_str(index as u64)?);
+            record.domain = self.source.read_optional_str(index as u64)?;
         }
         if USAGE_TYPE_POSITION[db_type] != 0 && record.usage_type.is_none() {
             let index = self
                 .source
                 .read_u32(4 * (USAGE_TYPE_POSITION[db_type] - 2) as u64 + offset as u64)?;
-            record.usage_type = Some(self.source.read_str(index as u64)?);
+            record.usage_type = self.source.read_optional_str(index as u64)?;
         }
         if ASN_POSITION[db_type] != 0 && record.asn.is_none() {
             let index = self
                 .source
                 .read_u32(4 * (ASN_POSITION[db_type] - 2) as u64 + offset as u64)?;
-            record.asn = Some(self.source.read_str(index as u64)?);
+            record.asn = self.source.read_optional_str(index as u64)?;
         }
         if AS_POSITION[db_type] != 0 && record.as_.is_none() {
             let index = self
                 .source
                 .read_u32(4 * (AS_POSITION[db_type] - 2) as u64 + offset as u64)?;
-            record.as_ = Some(self.source.read_str(index as u64)?);
+            record.as_ = self.source.read_optional_str(index as u64)?;
         }
         if LAST_SEEN_POSITION[db_type] != 0 && record.last_seen.is_none() {
             let index = self
                 .source
                 .read_u32(4 * (LAST_SEEN_POSITION[db_type] - 2) as u64 + offset as u64)?;
-            record.last_seen = Some(self.source.read_str(index as u64)?);
+            record.last_seen = self.source.read_optional_str(index as u64)?;
         }
         if THREAT_POSITION[db_type] != 0 && record.threat.is_none() {
             let index = self
                 .source
                 .read_u32(4 * (THREAT_POSITION[db_type] - 2) as u64 + offset as u64)?;
-            record.threat = Some(self.source.read_str(index as u64)?);
+            record.threat = self.source.read_optional_str(index as u64)?;
         }
         if PROVIDER_POSITION[db_type] != 0 && record.provider.is_none() {
             let index = self
                 .source
                 .read_u32(4 * (PROVIDER_POSITION[db_type] - 2) as u64 + offset as u64)?;
-            record.provider = Some(self.source.read_str(index as u64)?);
+            record.provider = self.source.read_optional_str(index as u64)?;
         }
         if COUNTRY_POSITION[db_type] != 0 {
             let index = self
@@ -335,11 +335,12 @@ impl ProxyDB {
             if country_short == "-" {
                 record.is_proxy = Some(Proxy::IsNotAProxy);
             } else {
-                if record.proxy_type.is_none() {
+                // Only use the legacy fallback when the column is absent.
+                if PROXY_TYPE_POSITION[db_type] == 0 {
                     let index = self
                         .source
                         .read_u32(4 * (COUNTRY_POSITION[db_type] - 2) as u64 + offset as u64)?;
-                    record.proxy_type = Some(self.source.read_str(index as u64)?);
+                    record.proxy_type = self.source.read_optional_str(index as u64)?;
                 }
                 if record.proxy_type == Some(Cow::from("DCH"))
                     || record.proxy_type == Some(Cow::from("SES"))
